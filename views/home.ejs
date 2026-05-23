@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Products</title>
+
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            ShopEase
+        </div>
+
+        <div class="nav-links">
+            <a href="/cart">Cart</a>
+            <a href="/logout">Logout</a>
+        </div>
+
+    </nav>
+
+    <!-- MAIN CONTENT -->
+
+    <div class="main-container">
+
+        <h1 class="title">Our Products</h1>
+
+        <div class="products">
+
+            <% products.forEach(product => { %>
+
+                <div class="card">
+
+                    <div class="product-image">
+                        🛍️
+                    </div>
+
+                    <h2><%= product.name %></h2>
+
+                    <p class="price">
+                        ₹<%= product.price %>
+                    </p>
+
+                    <a href="/add-to-cart/<%= product._id %>">
+
+                        <button>
+                            Add to Cart
+                        </button>
+
+                    </a>
+
+                </div>
+
+            <% }) %>
+
+        </div>
+
+    </div>
+
+</body>
+</html>
